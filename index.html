@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ember & Olive — Wood-fired neighborhood kitchen serving seasonal farm-to-table dishes, hand-rolled pasta, artisan flatbreads, and natural wines." />
+  <meta name="theme-color" content="#1B1714" />
+  <title>Ember &amp; Olive — Wood-Fired Kitchen</title>
+
+  <!-- Inline Brand Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231B1714'/%3E%3Cpath d='M32 14c7 8 12 15 12 24a12 12 0 1 1-24 0c0-9 5-16 12-24z' fill='%23B8502C'/%3E%3Cpath d='M32 25c3.5 4.5 6 8.5 6 13.5a6 6 0 1 1-12 0c0-5 2.5-9 6-13.5z' fill='%23FAF6F0' opacity='.9'/%3E%3C/svg%3E" />
+
+  <!-- Editorial Typography (with graceful local fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===================== HEADER & NAVIGATION ===================== -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Ember and Olive Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+            <path d="M16 4c4.5 5.4 7.5 10.2 7.5 16a7.5 7.5 0 1 1-15 0c0-5.8 3-10.6 7.5-16Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M16 12.5c2 2.6 3.5 5 3.5 8a3.5 3.5 0 1 1-7 0c0-3 1.5-5.4 3.5-8Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-brand="name">Ember &amp; Olive</span>
+          <span class="brand-sub" data-brand="subtitle">Wood-Fired Kitchen</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Photos</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Visit &amp; Hours</a>
+      </nav>
+
+      <div class="header-actions">
+        <span id="header-status" class="status-pill" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-label">Checking hours…</span>
+        </span>
+
+        <button id="open-bag-btn" class="icon-pill" type="button" aria-label="Open pickup order bag" aria-haspopup="dialog" aria-controls="bag-drawer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+            <path d="M3 6h18"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="bag-label">Order</span>
+          <span id="bag-count" class="bag-count" hidden>0</span>
+        </button>
+
+        <button type="button" class="btn btn-primary btn-sm header-reserve" data-open-reserve>
+          Reserve Table
+        </button>
+
+        <button id="mobile-menu-toggle" class="mobile-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <span class="brand-name" data-brand="name">Ember &amp; Olive</span>
+      <button id="mobile-menu-close" class="close-btn" type="button" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#about">About Our Kitchen</a>
+      <a href="#menu">Seasonal Menu</a>
+      <a href="#tasting">Chef's Tasting</a>
+      <a href="#gallery">Photo Gallery</a>
+      <a href="#reviews">Guest Reviews</a>
+      <a href="#visit">Visit, Hours &amp; Contact</a>
+    </nav>
+    <div class="mobile-drawer-foot">
+      <p class="mobile-meta" id="mobile-status">Open Daily · 11:30 AM – 10:30 PM</p>
+      <p class="mobile-meta" data-brand="address">418 Mercer Street, Portland, OR</p>
+      <button type="button" class="btn btn-primary btn-full" data-open-reserve>Reserve a Table</button>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- ===================== HERO SECTION ===================== -->
+    <section id="hero" class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <img id="hero-img" src="assets/hero-dining.jpg" alt="" decoding="async" fetchpriority="high" />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="eyebrow eyebrow-light reveal">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          Est. 2016 · Wood-Fired Neighborhood Kitchen
+        </p>
+        <h1 class="hero-title reveal">
+          Fire, Seasonal Harvest<br />
+          <em>&amp; Long Evenings.</em>
+        </h1>
+        <p class="hero-lead reveal">
+          Handmade pastas, blistered sourdough flatbreads, and locally sourced plates cooked over white oak embers—served in a warm, candlelit dining room made for sharing.
+        </p>
+
+        <div class="hero-ctas reveal">
+          <button type="button" class="btn btn-primary btn-lg" data-open-reserve>
+            Reserve a Table
+          </button>
+          <a href="#menu" class="btn btn-outline-light btn-lg">
+            Explore the Menu
+          </a>
+        </div>
+      </div>
+
+      <div class="container hero-footer">
+        <div class="hero-meta-grid">
+          <div class="hero-meta-item">
+            <span class="meta-label">Today's Hours</span>
+            <span id="hero-today-hours" class="meta-value">11:30 AM – 10:30 PM</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="meta-label">Location</span>
+            <span class="meta-value" data-brand="shortAddress">418 Mercer St, Pearl District</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="meta-label">Guest Rating</span>
+            <span class="meta-value">4.9 <span class="star-accent" aria-hidden="true">★</span> · 640+ Reviews</span>
+          </div>
+        </div>
+
+        <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+          <span>Scroll</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"/>
+            <path d="m19 12-7 7-7-7"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== HIGHLIGHTS MARQUEE ===================== -->
+    <div class="highlights-bar" aria-label="Restaurant highlights">
+      <div class="marquee-track">
+        <span>White Oak Wood-Fired Hearth</span>
+        <i aria-hidden="true">✦</i>
+        <span>38 Local Organic Farms</span>
+        <i aria-hidden="true">✦</i>
+        <span>Hand-Rolled Daily Pasta</span>
+        <i aria-hidden="true">✦</i>
+        <span>48-Hour Fermented Sourdough</span>
+        <i aria-hidden="true">✦</i>
+        <span>Small-Batch Natural Wines</span>
+        <i aria-hidden="true">✦</i>
+        <span>Private Dining Room</span>
+        <i aria-hidden="true">✦</i>
+        <!-- Duplicate for seamless loop -->
+        <span>White Oak Wood-Fired Hearth</span>
+        <i aria-hidden="true">✦</i>
+        <span>38 Local Organic Farms</span>
+        <i aria-hidden="true">✦</i>
+        <span>Hand-Rolled Daily Pasta</span>
+        <i aria-hidden="true">✦</i>
+        <span>48-Hour Fermented Sourdough</span>
+        <i aria-hidden="true">✦</i>
+        <span>Small-Batch Natural Wines</span>
+        <i aria-hidden="true">✦</i>
+        <span>Private Dining Room</span>
+        <i aria-hidden="true">✦</i>
+      </div>
+    </div>
+
+    <!-- ===================== ABOUT SECTION ===================== -->
+    <section id="about" class="section about-section">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <div class="about-frame">
+            <img src="assets/about-kitchen.jpg" alt="Chef plating a seasonal wood-fired dish beside our glowing brick hearth oven" loading="lazy" decoding="async" />
+          </div>
+          <figure class="about-float-card">
+            <span class="float-year">2016</span>
+            <figcaption>
+              <strong>Wood-Fired From Day One</strong>
+              <span>Every loaf, flatbread &amp; roast kisses seasoned white oak embers.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="about-copy reveal">
+          <p class="eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            About Our Kitchen
+          </p>
+          <h2 class="section-title">
+            Honest ingredients, slow fire &amp; <em>unhurried hospitality.</em>
+          </h2>
+
+          <div class="story-tabs" role="tablist" aria-label="About tabs">
+            <button type="button" class="story-tab is-active" role="tab" aria-selected="true" aria-controls="panel-story" data-story-tab="story">Our Story</button>
+            <button type="button" class="story-tab" role="tab" aria-selected="false" aria-controls="panel-ingredients" data-story-tab="ingredients">Ingredients</button>
+            <button type="button" class="story-tab" role="tab" aria-selected="false" aria-controls="panel-private" data-story-tab="private">Private Dining</button>
+          </div>
+
+          <div id="panel-story" class="story-panel is-active" role="tabpanel">
+            <p>
+              Born inside a restored 1920s brick warehouse, Ember &amp; Olive began with a single arched oven and a promise to cook only what tastes extraordinary right now. We build our menu around morning deliveries from family growers, coastal fishers, and heritage grain millers.
+            </p>
+            <p>
+              Whether you drop in for a quick wood-fired flatbread at the bar or linger through five courses with friends over candlelight, our table is always set to make you feel at home.
+            </p>
+          </div>
+
+          <div id="panel-ingredients" class="story-panel" role="tabpanel" hidden>
+            <p>
+              Our sourdough starter has been fed daily since opening morning, fermented cold for 48 hours for a tender honeycomb crumb and delicate blistered char. All pastas are rolled by hand each afternoon using organic heirloom semolina and pasture-raised eggs.
+            </p>
+            <p>
+              Produce arrives from within 60 miles whenever the season allows—heirloom tomatoes in late summer, roasted roots and wild chanterelles in autumn, citrus and brassicas through winter.
+            </p>
+          </div>
+
+          <div id="panel-private" class="story-panel" role="tabpanel" hidden>
+            <p>
+              Host intimate celebrations, milestone dinners, or team gatherings inside our cedar-lined Conservatory Room, seating up to 24 guests beneath pendant lanterns with direct views into the kitchen hearth.
+            </p>
+            <p>
+              Custom family-style feasts and curated natural wine pairings are available Tuesday through Sunday. Mention “Private Dining” in your reservation notes or call us to plan your menu.
+            </p>
+          </div>
+
+          <div class="chef-signature">
+            <div class="chef-monogram" aria-hidden="true">MB</div>
+            <div>
+              <strong>Marco Bellini</strong>
+              <span>Founder &amp; Executive Chef</span>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-item">
+              <span class="stat-num">9+</span>
+              <span class="stat-label">Years Open</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">38</span>
+              <span class="stat-label">Local Farm Partners</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">4.9★</span>
+              <span class="stat-label">Average Rating</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">Wood-Fired Hearth</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INTERACTIVE MENU SECTION ===================== -->
+    <section id="menu" class="section menu-section">
+      <div class="container">
+        <div class="section-head menu-head reveal">
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-line" aria-hidden="true"></span>
+              Seasonal Menu
+            </p>
+            <h2 class="section-title">From the <em>Hearth &amp; Table</em></h2>
+          </div>
+          <p class="section-lead">
+            Tap any dish for ingredients, allergen notes, and wine pairings—or add favorites to your pickup order bag.
+          </p>
+        </div>
+
+        <!-- Menu Controls Toolbar -->
+        <div class="menu-toolbar reveal">
+          <div class="menu-categories" role="tablist" aria-label="Menu categories">
+            <button type="button" class="cat-tab is-active" data-category="all" role="tab" aria-selected="true">All Dishes</button>
+            <button type="button" class="cat-tab" data-category="starters" role="tab" aria-selected="false">Starters</button>
+            <button type="button" class="cat-tab" data-category="wood-fired" role="tab" aria-selected="false">Wood-Fired</button>
+            <button type="button" class="cat-tab" data-category="mains" role="tab" aria-selected="false">Mains</button>
+            <button type="button" class="cat-tab" data-category="desserts" role="tab" aria-selected="false">Desserts</button>
+            <button type="button" class="cat-tab" data-category="drinks" role="tab" aria-selected="false">Drinks</button>
+          </div>
+
+          <div class="menu-subcontrols">
+            <div class="dietary-filters" aria-label="Dietary filters">
+              <button type="button" class="chip" data-diet="chef" aria-pressed="false">★ Chef's Pick</button>
+              <button type="button" class="chip" data-diet="veg" aria-pressed="false">Vegetarian</button>
+              <button type="button" class="chip" data-diet="gf" aria-pressed="false">Gluten-Free</button>
+            </div>
+
+            <div class="menu-utility">
+              <label class="search-box" aria-label="Search menu dishes">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/>
+                  <path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input id="menu-search" type="search" placeholder="Search dish or ingredient…" autocomplete="off" />
+              </label>
+
+              <div class="view-toggle" role="group" aria-label="Menu view mode">
+                <button type="button" class="view-btn is-active" data-view="grid" aria-label="Photo grid view" aria-pressed="true" title="Photo Grid">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                  </svg>
+                </button>
+                <button type="button" class="view-btn" data-view="list" aria-label="Classic list view" aria-pressed="false" title="Printed List">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p id="menu-result-meta" class="menu-result-meta" aria-live="polite"></p>
+
+        <!-- Dynamic Menu Grid / List -->
+        <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
+
+        <!-- Empty State -->
+        <div id="menu-empty" class="menu-empty" hidden>
+          <h3>No dishes match your filter.</h3>
+          <p>Try clearing a dietary tag or searching for another ingredient like “truffle”, “mushroom”, or “salmon”.</p>
+          <button id="reset-menu-filters" type="button" class="btn btn-outline">Reset All Filters</button>
+        </div>
+
+        <p class="menu-footnote">
+          Prices shown in USD. Please inform your server of any severe food allergies. Consuming raw or undercooked meats or seafood may increase your risk of foodborne illness.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== CHEF'S TASTING BANNER ===================== -->
+    <section id="tasting" class="tasting-section">
+      <div class="container tasting-grid">
+        <div class="tasting-copy reveal">
+          <p class="eyebrow eyebrow-light">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            Nightly Experience
+          </p>
+          <h2 class="section-title light">
+            The Five-Course <em>Chef's Tasting</em>
+          </h2>
+          <p class="tasting-lead">
+            Let the kitchen guide your evening with a curated progression of seasonal dishes straight from our hearth, including freshly baked sourdough, handmade pasta, wood-grilled center cut, and dessert.
+          </p>
+
+          <div class="tasting-pricing">
+            <div>
+              <span class="price-big">$85</span>
+              <span class="price-sub">per guest</span>
+            </div>
+            <div class="divider-v" aria-hidden="true"></div>
+            <div>
+              <span class="price-big">+$45</span>
+              <span class="price-sub">natural wine pairing</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-lg" data-open-reserve data-occasion="Chef's Tasting">
+            Book the Tasting Table
+          </button>
+        </div>
+
+        <ol class="tasting-courses reveal">
+          <li>
+            <span class="course-num">01</span>
+            <div>
+              <strong>Hearth Sourdough &amp; Cultured Butter</strong>
+              <span>Smoked sea salt, whipped thyme honey &amp; marinated castelvetrano olives</span>
+            </div>
+          </li>
+          <li>
+            <span class="course-num">02</span>
+            <div>
+              <strong>Heirloom Tomato &amp; Torn Burrata</strong>
+              <span>Cold-pressed basil oil, aged balsamic &amp; charred sourdough soldier</span>
+            </div>
+          </li>
+          <li>
+            <span class="course-num">03</span>
+            <div>
+              <strong>Black Truffle Tagliatelle</strong>
+              <span>Hand-rolled egg ribbon pasta, brown butter emulsion &amp; 24-month parmigiano</span>
+            </div>
+          </li>
+          <li>
+            <span class="course-num">04</span>
+            <div>
+              <strong>Choice of Wood-Grilled Ribeye or Sea Bass</strong>
+              <span>Rosemary chimichurri or lemon-herb butter with charred seasonal greens</span>
+            </div>
+          </li>
+          <li>
+            <span class="course-num">05</span>
+            <div>
+              <strong>Burnt Basque Cheesecake</strong>
+              <span>Honeyed roasted figs, whipped mascarpone &amp; toasted pistachio crumble</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== PHOTO GALLERY SECTION ===================== -->
+    <section id="gallery" class="section gallery-section">
+      <div class="container">
+        <div class="section-head gallery-head reveal">
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-line" aria-hidden="true"></span>
+              Photos &amp; Atmosphere
+            </p>
+            <h2 class="section-title">Inside <em>Ember &amp; Olive</em></h2>
+          </div>
+
+          <div class="gallery-filters" role="tablist" aria-label="Filter photo gallery">
+            <button type="button" class="chip is-active" data-gallery-filter="all" role="tab" aria-selected="true">All Photos</button>
+            <button type="button" class="chip" data-gallery-filter="food" role="tab" aria-selected="false">Food</button>
+            <button type="button" class="chip" data-gallery-filter="atmosphere" role="tab" aria-selected="false">Atmosphere</button>
+            <button type="button" class="chip" data-gallery-filter="drinks" role="tab" aria-selected="false">Drinks</button>
+          </div>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== REVIEWS & PRESS SECTION ===================== -->
+    <section id="reviews" class="section reviews-section">
+      <div class="container">
+        <div class="section-head reviews-head reveal">
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-line" aria-hidden="true"></span>
+              Guest Stories
+            </p>
+            <h2 class="section-title">Loved by <em>Neighbors &amp; Critics</em></h2>
+          </div>
+
+          <div class="rating-summary">
+            <span class="rating-score">4.9</span>
+            <div>
+              <div class="rating-stars" aria-label="4.9 out of 5 stars">★★★★★</div>
+              <span class="rating-count">Based on 640+ verified reviews</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="reviews-grid" class="reviews-grid reveal"></div>
+
+        <div class="press-strip reveal" aria-label="Press features">
+          <span class="press-label">As featured in</span>
+          <ul class="press-logos">
+            <li>Local Table</li>
+            <li>Harvest Journal</li>
+            <li>The City Guide</li>
+            <li>Pacific Palate</li>
+            <li>Kinfolk Dining</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VISIT, HOURS & RESERVATION SECTION ===================== -->
+    <section id="visit" class="section visit-section">
+      <div class="container visit-grid">
+        <!-- Left: Location Card, Contact & Dynamic Hours -->
+        <div class="visit-info reveal">
+          <p class="eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            Visit Us
+          </p>
+          <h2 class="section-title">Find Your <em>Table</em></h2>
+          <p class="visit-intro">
+            Located in the heart of the Pearl District with patio seating in warmer months and complimentary bicycle parking right outside.
+          </p>
+
+          <!-- Clean Custom SVG Location Map Card -->
+          <div class="map-card">
+            <svg class="map-svg" viewBox="0 0 560 220" role="img" aria-label="Stylized street map showing Ember and Olive at 418 Mercer Street">
+              <rect width="560" height="220" fill="#ECE4D8"/>
+              <!-- Subtle park green -->
+              <rect x="348" y="18" width="128" height="72" rx="10" fill="#D4DEC9"/>
+              <text x="412" y="59" text-anchor="middle" fill="#4B5E4A" font-size="11" font-weight="600" letter-spacing="1.2">JAMISON PARK</text>
+              <!-- Street grid -->
+              <path d="M0 112 H560" stroke="#FAF6F0" stroke-width="20"/>
+              <path d="M0 44 H325" stroke="#FAF6F0" stroke-width="10"/>
+              <path d="M0 176 H560" stroke="#FAF6F0" stroke-width="10"/>
+              <path d="M138 0 V220" stroke="#FAF6F0" stroke-width="12"/>
+              <path d="M268 0 V220" stroke="#FAF6F0" stroke-width="16"/>
+              <path d="M412 102 V220" stroke="#FAF6F0" stroke-width="12"/>
+              <!-- Block outlines -->
+              <rect x="18" y="58" width="104" height="38" rx="4" fill="#E3D9CA"/>
+              <rect x="156" y="58" width="96" height="38" rx="4" fill="#E3D9CA"/>
+              <rect x="18" y="128" width="104" height="34" rx="4" fill="#E3D9CA"/>
+              <rect x="156" y="128" width="96" height="34" rx="4" fill="#E3D9CA"/>
+              <rect x="292" y="128" width="104" height="34" rx="4" fill="#E3D9CA"/>
+              <rect x="434" y="128" width="108" height="34" rx="4" fill="#E3D9CA"/>
+              <!-- Street labels -->
+              <text x="64" y="116" fill="#7D7267" font-size="10" font-weight="600" letter-spacing="1.4">MERCER STREET</text>
+              <text x="272" y="28" fill="#7D7267" font-size="9" font-weight="600" letter-spacing="1.2" transform="rotate(90 272 28)">11TH AVE</text>
+              <!-- Pin halo & marker -->
+              <circle cx="268" cy="112" r="24" fill="#B8502C" opacity="0.16"/>
+              <circle cx="268" cy="112" r="14" fill="#B8502C" opacity="0.28"/>
+              <path d="M268 78c-10.5 0-19 8.5-19 19 0 13.8 19 29 19 29s19-15.2 19-29c0-10.5-8.5-19-19-19Z" fill="#B8502C"/>
+              <circle cx="268" cy="97" r="6.5" fill="#FAF6F0"/>
+              <!-- Label badge -->
+              <rect x="294" y="76" width="144" height="32" rx="16" fill="#1B1714"/>
+              <text x="366" y="96" text-anchor="middle" fill="#FAF6F0" font-size="11" font-weight="600">Ember &amp; Olive · 418</text>
+            </svg>
+            <div class="map-actions">
+              <button type="button" id="copy-address-btn" class="btn btn-outline btn-sm">Copy Address</button>
+              <a class="btn btn-primary btn-sm" href="https://maps.google.com/?q=418+Mercer+Street+Portland+OR" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            </div>
+          </div>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <span class="meta-label">Address</span>
+              <span class="meta-value" data-brand="address">418 Mercer Street, Portland, OR 97209</span>
+            </div>
+            <div class="contact-item">
+              <span class="meta-label">Phone</span>
+              <a class="meta-value link-hover" href="tel:+15035550194" data-brand="phone">(503) 555-0194</a>
+            </div>
+            <div class="contact-item">
+              <span class="meta-label">Email</span>
+              <a class="meta-value link-hover" href="mailto:hello@emberandolive.com" data-brand="email">hello@emberandolive.com</a>
+            </div>
+          </div>
+
+          <div class="hours-card">
+            <div class="hours-head">
+              <h3>Opening Hours</h3>
+              <span id="hours-live-badge" class="status-pill status-pill-light">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span class="status-label">Open Now</span>
+              </span>
+            </div>
+            <ul id="hours-list" class="hours-list"></ul>
+          </div>
+        </div>
+
+        <!-- Right: Inline Table Reservation Form -->
+        <div class="reservation-card reveal">
+          <div class="res-head">
+            <p class="eyebrow">
+              <span class="eyebrow-line" aria-hidden="true"></span>
+              Instant Confirmation
+            </p>
+            <h3>Reserve a Table</h3>
+            <p>For parties larger than 10 or private dining inquiries, please call us directly.</p>
+          </div>
+
+          <div id="saved-booking-banner" class="saved-booking-banner" hidden>
+            <div>
+              <strong>You have an upcoming reservation</strong>
+              <span id="saved-booking-summary"></span>
+            </div>
+            <button type="button" id="cancel-saved-booking" class="text-danger-btn">Cancel</button>
+          </div>
+
+          <form id="inline-reserve-form" class="reserve-form" novalidate></form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="#hero" class="brand brand-light">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+                <path d="M16 4c4.5 5.4 7.5 10.2 7.5 16a7.5 7.5 0 1 1-15 0c0-5.8 3-10.6 7.5-16Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M16 12.5c2 2.6 3.5 5 3.5 8a3.5 3.5 0 1 1-7 0c0-3 1.5-5.4 3.5-8Z" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name" data-brand="name">Ember &amp; Olive</span>
+              <span class="brand-sub" data-brand="subtitle">Wood-Fired Kitchen</span>
+            </span>
+          </a>
+          <p class="footer-desc">
+            Seasonal cooking over white oak embers. Handmade pasta, sourdough flatbreads, natural wines, and unhurried evenings in the Pearl District.
+          </p>
+          <div class="social-links" aria-label="Social media">
+            <a href="#visit" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.7" fill="currentColor"/>
+              </svg>
+            </a>
+            <a href="#visit" aria-label="Facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            <a href="mailto:hello@emberandolive.com" aria-label="Email us" title="Email">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-10 6L2 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#about">About Our Kitchen</a></li>
+            <li><a href="#menu">Seasonal Menu</a></li>
+            <li><a href="#tasting">Chef's Tasting</a></li>
+            <li><a href="#gallery">Photo Gallery</a></li>
+            <li><a href="#reviews">Guest Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Visit</h4>
+          <ul class="footer-info-list">
+            <li data-brand="address">418 Mercer Street, Portland, OR 97209</li>
+            <li><a href="tel:+15035550194" data-brand="phone">(503) 555-0194</a></li>
+            <li>Tue – Thu: 11:30 AM – 10:00 PM</li>
+            <li>Fri – Sat: 11:30 AM – 11:00 PM</li>
+            <li>Sun: 11:00 AM – 9:30 PM · Mon: Closed</li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-newsletter">
+          <h4>Seasonal Notes</h4>
+          <p>Get first access to menu changes, cellar tastings, and holiday table releases.</p>
+          <form id="newsletter-form" class="newsletter-form" novalidate>
+            <label class="sr-only" for="newsletter-email">Email address</label>
+            <input id="newsletter-email" type="email" placeholder="Your email address" required />
+            <button type="submit" class="btn btn-primary btn-sm">Join</button>
+          </form>
+          <p id="newsletter-msg" class="newsletter-msg" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> <span data-brand="name">Ember &amp; Olive</span>. All rights reserved.</p>
+        <button id="back-to-top" type="button" class="back-to-top">
+          Back to top ↑
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== DISH DETAIL MODAL ===================== -->
+  <div id="dish-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="dish-modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal="dish-modal"></div>
+    <div class="modal-panel dish-modal-panel">
+      <button type="button" class="close-btn modal-close" data-close-modal="dish-modal" aria-label="Close dish details">&times;</button>
+      <div id="dish-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ===================== QUICK RESERVATION MODAL ===================== -->
+  <div id="reserve-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="reserve-modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal="reserve-modal"></div>
+    <div class="modal-panel reserve-modal-panel">
+      <button type="button" class="close-btn modal-close" data-close-modal="reserve-modal" aria-label="Close reservation dialog">&times;</button>
+      <div class="res-head">
+        <p class="eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          Instant Confirmation
+        </p>
+        <h3 id="reserve-modal-title">Reserve a Table</h3>
+        <p>Choose your date, time, and party size. Free cancellation anytime.</p>
+      </div>
+      <form id="modal-reserve-form" class="reserve-form" novalidate></form>
+    </div>
+  </div>
+
+  <!-- ===================== PHOTO LIGHTBOX ===================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo gallery viewer" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <button type="button" class="lightbox-close" data-close-lightbox aria-label="Close photo viewer">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption>
+        <span id="lightbox-caption"></span>
+        <span id="lightbox-counter" class="lightbox-counter"></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <!-- ===================== ORDER BAG DRAWER ===================== -->
+  <div id="bag-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="bag-drawer" class="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bag-title" aria-hidden="true">
+    <div class="bag-head">
+      <div>
+        <h3 id="bag-title">Your Pickup Order</h3>
+        <span class="bag-subtitle">Ready in ~25 minutes from our kitchen</span>
+      </div>
+      <button id="close-bag-btn" type="button" class="close-btn" aria-label="Close pickup order bag">&times;</button>
+    </div>
+
+    <div id="bag-items" class="bag-items"></div>
+
+    <div id="bag-footer" class="bag-footer" hidden>
+      <div class="pickup-time-row">
+        <label for="pickup-time-select">Pickup Window</label>
+        <select id="pickup-time-select">
+          <option value="ASAP (25–30 min)">ASAP (25–30 min)</option>
+          <option value="In 45 minutes">In 45 minutes</option>
+          <option value="In 1 hour">In 1 hour</option>
+          <option value="Tonight · 6:30 PM">Tonight · 6:30 PM</option>
+          <option value="Tonight · 7:30 PM">Tonight · 7:30 PM</option>
+        </select>
+      </div>
+      <div class="bag-totals">
+        <div><span>Subtotal</span><span id="bag-subtotal">$0.00</span></div>
+        <div><span>Estimated Tax (8.5%)</span><span id="bag-tax">$0.00</span></div>
+        <div class="bag-total-row"><span>Total</span><span id="bag-total">$0.00</span></div>
+      </div>
+      <button id="checkout-btn" type="button" class="btn btn-primary btn-full btn-lg">
+        Place Pickup Order (Demo)
+      </button>
+      <button id="clear-bag-btn" type="button" class="btn-link-muted">Clear bag</button>
+    </div>
+  </aside>
+
+  <!-- ===================== TOAST NOTIFICATIONS ===================== -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
